@@ -1,7 +1,6 @@
 """Dress a Platane/snk contribution SVG without changing its cells, route or clock."""
 
 import argparse
-from bisect import bisect_left
 import random
 import re
 from datetime import datetime, timedelta, timezone
@@ -63,40 +62,18 @@ def face_animation(steps, duration):
     )
 
 
-def spine_animation(tracks, duration):
-    # Interpolate each segment at the union of all its neighbours' turns. This
-    # keeps the tapered beads joined even where the solver takes a tight corner.
-    times = sorted({t for track in tracks for t, _ in track})
-
-    def centre(track, t):
-        i = bisect_left(track, t, key=lambda step: step[0])
-        end, (bx, by) = track[i]
-        if end == t:
-            return (bx + 8, by + 8)
-        start, (ax, ay) = track[i - 1]
-        fraction = (t - start) / (end - start)
-        return (ax + (bx - ax) * fraction + 8, ay + (by - ay) * fraction + 8)
-
-    def pair(point):
-        return " ".join(f"{coordinate:.1f}".removesuffix(".0") for coordinate in point)
-
-    def curve(t):
-        tail, *rest = [centre(track, t) for track in reversed(tracks)]
-        path = ["M" + pair(tail)]
-        for bend, towards in zip(rest, rest[1:]):
-            middle = tuple((a + b) / 2 for a, b in zip(bend, towards))
-            path.append("Q" + pair(bend) + " " + pair(middle))
-        if rest:
-            path.append("L" + pair(rest[-1]))
-        return "".join(path)
-
-    values = [curve(t) for t in times]
-    return (
-        f'<path class="still-spine" d="{values[0]}"/>'
-        f'<path class="moving-spine" d="{values[0]}"><animate attributeName="d" '
-        f'dur="{duration}" repeatCount="indefinite" '
-        f'keyTimes="{";".join(f"{t/100:g}" for t in times)}" values="{";".join(values)}"/></path>'
-    )
+def spine_links(segments):
+    # Four nested translations under a 1/4 scale give the quarter points
+    # between neighbours. All of them reuse the same CSS clock as the head.
+    links = []
+    for index, (front, back) in enumerate(zip(segments, segments[1:])):
+        for quarter in (1, 2, 3):
+            motions = [front] * (4 - quarter) + [back] * quarter
+            groups = "".join(f'<g class="s {name}">' for name in motions)
+            radius = max(3.2, 5.2 - .45 * (index + quarter / 4))
+            circle = f'<circle fill="#76ba9b" stroke="none" r="{radius * 4:.2f}"/>'
+            links.append(groups + circle + "</g>" * len(motions))
+    return '<g id="spine" transform="translate(8 8) scale(.25)">' + "".join(links) + "</g>"
 
 
 def snowfall(count, depth, seed):
@@ -126,7 +103,7 @@ def snowfall(count, depth, seed):
 def calendar_art(source, as_of):
     css = source.find("{*}style").text
     cells, tail = [], []
-    tracks = []
+    segments = []
     duration = re.search(r"\.s\s*\{[^}]*animation:[^;}]*?([\d.]+ms)", css)
     if not duration:
         raise ValueError("Missing snk animation duration")
@@ -150,7 +127,7 @@ def calendar_art(source, as_of):
                 caps.append(f'<g transform="translate({x} {y})">{landing}<use class="cell-cap" href="#frostLip"/></g>')
             cells.append(local_svg(element))
         elif classes[:1] == ["s"]:
-            tracks.append(motion_track(css, classes[1]))
+            segments.append(classes[1])
             if "s0" in classes:
                 head = '<g class="s s0" id="snake-head"><use href="#serpent"/></g>'
             else:
@@ -178,8 +155,8 @@ def calendar_art(source, as_of):
         y = GRID_Y + (row * PITCH + 8) * scale
         weekdays.append(f'<text x="54" y="{y:.1f}" dominant-baseline="middle" text-anchor="end">周{name}</text>')
     return dict(
-        source_style=css, face_style=face_animation(tracks[0], duration[1]),
-        days="\n".join(cells), spine=spine_animation(tracks, duration[1]),
+        source_style=css, face_style=face_animation(motion_track(css, "s0"), duration[1]),
+        days="\n".join(cells), spine=spine_links(segments),
         body="\n".join(reversed(tail)) + "\n" + head,
         caps="\n".join(caps), calendar_transform=f"translate({GRID_X} {GRID_Y}) scale({scale:.6f})",
         labels="\n".join(months + weekdays), active_days=active_days,

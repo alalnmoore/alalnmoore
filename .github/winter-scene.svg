@@ -4,13 +4,12 @@
   <style>
     $source_style
     $face_style
-    :root { --ce:#233d48; --cb:#49636c88; --c1:#317668; --c2:#4b9d77; --c3:#82c98c; --c4:#c4ec95; --cs:#84e0ae; }
+    :root { max-width:100%; height:auto; --ce:#233d48; --cb:#49636c88; --c1:#317668; --c2:#4b9d77; --c3:#82c98c; --c4:#c4ec95; --cs:#84e0ae; }
     text { font-family:"IBM Plex Mono",Consolas,"Microsoft YaHei",sans-serif; }
     .labels { fill:#bdcfcc; font-size:14px; }
     .s.s1 { fill:#8edab0; stroke:#cdf4ce; stroke-width:.8px; }
     .s.s2 { fill:#69ba9a; stroke:#a0d8ad; stroke-width:.75px; }
     .s.s3 { fill:#4e9889; stroke:#94c4a4; stroke-width:.7px; }
-    .still-spine { display:none; }
     .tongue { animation:taste 2.1s ease-in-out infinite; }
     @keyframes taste { 0%,48%,81%,100% { transform:scaleX(0); } 59%,70% { transform:scaleX(1); } 65% { transform:scaleX(.63); } }
     .flight { transform:translate(430px,62px); animation:flight 44s linear -21s infinite; }
@@ -57,8 +56,8 @@
     @keyframes melt { 0%,68%,99%,100% { opacity:0; } 84%,91% { opacity:.79; } }
     @media (prefers-reduced-motion:reduce) {
       .flight,.gallop,.front-leg,.hind-leg,.plume,.starshine,.flurry,.fall,.turn,.banks,.cell-cap,.meltwater,.c,.s,.gaze,.cap-tilt { animation:none !important; }
-      .flurry,.landing,.plume,.meltwater,.moving-spine,.tongue { display:none; }
-      .facing { animation:none; } .still-spine { display:inline; }
+      .flurry,.landing,.plume,.meltwater,.tongue { display:none; }
+      .facing { animation:none; }
       .banks { transform:scaleY(.54); } .cell-cap { transform:scaleY(.5); }
     }
   </style>
@@ -213,7 +212,7 @@
       <g id="days">$days</g>
       <g id="frost-on-cells">$caps</g>
       <g id="snake">
-        <g fill="none" stroke="#76ba9b" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">$spine</g>
+        $spine
         $body
       </g>
     </g>
