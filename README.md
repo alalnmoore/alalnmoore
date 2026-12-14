@@ -1,71 +1,44 @@
-<div align="center">
+# ![alalnmoore · Java / Python，骑车前行的鹈鹕](assets/pelican.svg)
 
-<img width="100%" src="assets/pelican.svg" alt="鹈鹕骑自行车" />
+**先把原理搞懂，再把代码写干净。**
 
-### 董柏杨
+我用 Spring Boot 写后端，也用 Python 和 LangGraph 编排智能体。最近在琢磨，怎样让多轮对话同时用上向量检索和知识图谱里的线索。
 
-**@alanmoore** · Java 后端 & Spring AI 应用开发 · Python & LangGraph 智能体
+## 在线作品
 
-先把原理搞懂，再把代码写干净。
+[![千里江山图 · 王希孟笔下的青绿群山，点击展开交互手卷](https://raw.githubusercontent.com/alalnmoore/qianli-jiangshan/main/assets/readme/title.webp)](https://alalnmoore.github.io/qianli-jiangshan/)
 
-[![Profile Views](https://komarev.com/ghpvc/?username=alalnmoore&label=Profile%20Views&color=0e75b6&style=for-the-badge)](https://github.com/alalnmoore)
-[![Followers](https://img.shields.io/github/followers/alalnmoore?label=Followers&style=for-the-badge&logo=github&color=0e75b6)](https://github.com/alalnmoore?tab=followers)
-[![GitHub](https://img.shields.io/badge/GitHub-alalnmoore-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/alalnmoore)
-[![Email](https://img.shields.io/badge/Email-alanmoore5120%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:alanmoore5120@gmail.com)
+沿着长卷找到江心的桥亭，点「入画漫游」，就能从水面回望两岸。也可以翻开画卷目录，直接挑一景细看。
 
-</div>
+**[展开《千里江山图》 ↗](https://alalnmoore.github.io/qianli-jiangshan/)** · [画作与制作说明](https://github.com/alalnmoore/qianli-jiangshan#画作与制作)
 
-## 关于
+[![Turbulent Glow · 青色与紫红色的流体卷成漩涡，点击进入画布](assets/turbulent-glow.webp)](https://alalnmoore.github.io/Turbulent-Glow/)
 
-- **方向**：Java 后端开发 · 大模型应用落地（Agent / RAG / MCP）· Python 与 LangGraph 工作流编排
-- **在深入**：向量检索与知识图谱推理、多轮对话、多智能体协作
-- **可以聊**：Spring Boot · MyBatis-Plus · MySQL · Redis · Elasticsearch · Neo4j · FastAPI · LLM 工程
-- **目标**：把原理讲清楚，把代码写扎实
+在画布上按住鼠标或用手指划一道弧线，颜色会沿着轨迹散开。停手后，还能看见两股颜色在交界处卷成细小的漩涡。
 
-## 技术栈
+**[体验 Turbulent Glow ↗](https://alalnmoore.github.io/Turbulent-Glow/)** · [查看 WebGL 源码](https://github.com/alalnmoore/Turbulent-Glow/tree/master)
 
-<div align="center">
+## 工程与笔记
 
-**Java 后端**<br>
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white) ![Spring AI](https://img.shields.io/badge/Spring%20AI-6DB33F?style=for-the-badge&logo=spring&logoColor=white) ![MyBatis-Plus](https://img.shields.io/badge/MyBatis--Plus-1E90FF?style=for-the-badge) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white) ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=for-the-badge&logo=elasticsearch&logoColor=white)
+- **智能分诊助手** · 用 Spring AI 编排多轮问诊，用 Elasticsearch 检索相似病例，再通过 Neo4j 查询疾病与科室的关系。[查看实现](https://github.com/alalnmoore/SpringAI-Project-1-Triage-Assistant)
+- **Python 后端学习笔记** · 从 FastAPI 接口写到 RAG 检索，再用 LangGraph 把多个智能体串成工作流。[阅读笔记与示例](https://github.com/alalnmoore/MyPython_ProjectRecord)
+- **宿舍管理系统** · 用 Vue 3 和 TypeScript 做宿舍分配、入住登记和日常事务管理，前端通过 REST API 与后端通信。[浏览项目](https://github.com/alalnmoore/Dormitory-Management-System)
 
-**AI 应用**<br>
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white) ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white) ![RAG](https://img.shields.io/badge/RAG-7C3AED?style=for-the-badge) ![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white) ![DeepSeek](https://img.shields.io/badge/DeepSeek-4D6BFE?style=for-the-badge&logo=deepseek&logoColor=white)
+<details>
+<summary>常用技术与更多项目</summary>
 
-**前端 & 工具**<br>
-![Vue 3](https://img.shields.io/badge/Vue%203-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Element Plus](https://img.shields.io/badge/Element%20Plus-409EFF?style=for-the-badge) ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) ![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ%20IDEA-000000?style=for-the-badge&logo=intellijidea&logoColor=white)
+- **Java 后端** · Spring Boot、Spring AI、MyBatis-Plus、MySQL、Redis
+- **AI 应用** · FastAPI、LangChain、LangGraph、RAG、MCP、Elasticsearch、Neo4j
+- **前端与工具** · Vue 3、TypeScript、Element Plus、Three.js、Git、Docker、Linux
 
-</div>
+[Spring AI 阶段项目](https://github.com/alalnmoore/springAI_3th_work) · [全部仓库](https://github.com/alalnmoore?tab=repositories)
 
-## 精选项目
+![随贡献记录变化的贪吃蛇动画](https://raw.githubusercontent.com/alalnmoore/alalnmoore/output/github-contribution-grid-snake.svg)
 
-| 项目 | 技术栈 | 简介 |
-| :-- | :-- | :-- |
-| ⭐ **[SpringAI-Project-1-Triage-Assistant](https://github.com/alalnmoore/SpringAI-Project-1-Triage-Assistant)** | Spring Boot · Spring AI · Elasticsearch · Neo4j | 医疗智能分诊：自然语言问诊，向量检索相似病例 + 知识图谱推理，输出科室与病历 |
-| **[Dormitory-Management-System](https://github.com/alalnmoore/Dormitory-Management-System)** | Vue 3 · Vite · TypeScript · Element Plus | 前后端分离的宿舍管理系统，覆盖宿舍分配、入住管理、人员信息与日常事务 |
-| **[MyPython_ProjectRecord](https://github.com/alalnmoore/MyPython_ProjectRecord)** | Python · FastAPI · LangChain · LangGraph | Python 后端与大模型应用记录：RAG 检索增强、多智能体工作流与最佳实践 |
-| **[springAI_3th_work](https://github.com/alalnmoore/springAI_3th_work)** | Java · Spring Boot · Spring AI | Spring AI 阶段性项目成果，模型接入与工程化实践 |
-| **[Turbulent-Glow](https://github.com/alalnmoore/Turbulent-Glow)** | Three.js · WebGL | 炫彩流体前端实验，偏视觉效果与渲染性能 |
+</details>
 
-<sub>更多仓库见 [Repositories](https://github.com/alalnmoore?tab=repositories)</sub>
+## 代码之外
 
-## GitHub 数据
+工作之余，我打羽毛球，也弹吉他，弹唱多一些。聊后端、智能体或吉他，都可以[写邮件给我](mailto:alanmoore5120@gmail.com)。
 
-<div align="center">
-
-<img width="49%" src="https://streak-stats.demolab.com/?user=alalnmoore&theme=dark&hide_border=false&border=30363D&background=0D1117&ring=00CFFF&fire=00CFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=00CFFF&sideLabels=C9D1D9&dates=8B949E&locale=zh&mode=daily&disable_animations=true" alt="GitHub Streak" />
-<img width="49%" src="https://github-stats-extended.vercel.app/api/top-langs/?username=alalnmoore&layout=compact&card_width=420&theme=dark&hide_border=false&bg_color=0D1117&border_color=30363D&title_color=FFFFFF&text_color=C9D1D9&custom_title=Tech%20Stack" alt="Tech Stack" />
-
-<br>
-
-<img width="100%" src="https://raw.githubusercontent.com/alalnmoore/alalnmoore/output/github-contribution-grid-snake.svg?v=4" alt="贡献动画 · 最近 365 天" />
-
-</div>
-
-<div align="center">
-
-<sub>个人项目默认 MIT 许可（见 <a href="./LICENSE">LICENSE</a>）· 空闲时喜欢啃那些让人头秃的编码难题</sub>
-
-<img width="100%" src="assets/poem.svg" alt="醉后不知天在水，满船清梦压星河。" />
-
-</div>
+![醉后不知天在水，满船清梦压星河。](assets/poem.svg)
