@@ -4,6 +4,10 @@
 
 我用 Spring Boot 写后端，也用 Python 和 LangGraph 编排智能体。最近在琢磨，怎样让多轮对话同时用上向量检索和知识图谱里的线索。
 
+## 贡献日历
+
+[![圣诞贪吃蛇沿贡献格游动，雪花飘落又消融，两头麋鹿拉着圣诞老人的雪橇划过夜空](https://raw.githubusercontent.com/alalnmoore/alalnmoore/refs/heads/output/christmas-contribution-snake.svg)](https://raw.githubusercontent.com/alalnmoore/alalnmoore/refs/heads/output/christmas-contribution-snake.svg)
+
 ## 在线作品
 
 [![千里江山图 · 王希孟笔下的青绿群山，点击展开交互手卷](https://raw.githubusercontent.com/alalnmoore/qianli-jiangshan/main/assets/readme/title.webp)](https://alalnmoore.github.io/qianli-jiangshan/)
@@ -32,8 +36,6 @@
 - **前端与工具** · Vue 3、TypeScript、Element Plus、Three.js、Git、Docker、Linux
 
 [Spring AI 阶段项目](https://github.com/alalnmoore/springAI_3th_work) · [全部仓库](https://github.com/alalnmoore?tab=repositories)
-
-![随贡献记录变化的贪吃蛇动画](https://raw.githubusercontent.com/alalnmoore/alalnmoore/output/github-contribution-grid-snake.svg)
 
 </details>
 
