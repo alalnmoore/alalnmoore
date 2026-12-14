@@ -1,4 +1,4 @@
-# ![alalnmoore · Java / Python，骑车前行的鹈鹕](assets/pelican.svg)
+# ![alalnmoore · Java / Python，鹈鹕骑车穿过飘雪，路边的积雪渐渐消融](assets/pelican.svg?v=snow)
 
 **先把原理搞懂，再把代码写干净。**
 
