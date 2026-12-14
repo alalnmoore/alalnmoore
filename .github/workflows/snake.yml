@@ -34,6 +34,9 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg?color_snake=#00CFFF&color_dots=#30363D,#0E4429,#006D32,#26A641,#39D353
 
+      - name: Render Christmas contribution calendar
+        run: python3 .github/render_winter_snake.py dist/github-contribution-grid-snake.svg dist/christmas-contribution-snake.svg
+
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
