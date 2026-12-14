@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" role="img" aria-labelledby="title description">
+  <title id="title">圣诞夜的贡献日历</title>
+  <desc id="description">戴圣诞帽的贪吃蛇沿真实贡献记录游动。麋鹿拉着圣诞老人的雪橇掠过山谷，六角雪晶逐渐堆积，雪停后融成水痕。贡献与路线由 Platane/snk 生成。</desc>
+  <style>
+    $source_style
+    $face_style
+    :root { --ce:#233d48; --cb:#49636c88; --c1:#317668; --c2:#4b9d77; --c3:#82c98c; --c4:#c4ec95; --cs:#84e0ae; }
+    text { font-family:"IBM Plex Mono",Consolas,"Microsoft YaHei",sans-serif; }
+    .labels { fill:#bdcfcc; font-size:14px; }
+    .s.s1 { fill:#8edab0; stroke:#cdf4ce; stroke-width:.8px; }
+    .s.s2 { fill:#69ba9a; stroke:#a0d8ad; stroke-width:.75px; }
+    .s.s3 { fill:#4e9889; stroke:#94c4a4; stroke-width:.7px; }
+    .still-spine { display:none; }
+    .tongue { animation:taste 2.1s ease-in-out infinite; }
+    @keyframes taste { 0%,48%,81%,100% { transform:scaleX(0); } 59%,70% { transform:scaleX(1); } 65% { transform:scaleX(.63); } }
+    .flight { transform:translate(430px,62px); animation:flight 44s linear -21s infinite; }
+    @keyframes flight {
+      0% { transform:translate(-530px,116px) scale(.8) rotate(-5deg); }
+      24% { transform:translate(60px,89px) scale(.94) rotate(-6deg); }
+      50% { transform:translate(450px,61px) scale(1.02) rotate(-1.5deg); }
+      75% { transform:translate(816px,78px) scale(.96) rotate(2deg); }
+      100% { transform:translate(1220px,40px) scale(.86) rotate(-4deg); }
+    }
+    .gallop { animation:gallop 1.65s ease-in-out infinite alternate; }
+    .lead { animation-delay:-.82s; }
+    .front-leg { transform-origin:23px 4px; animation:kick 1.65s ease-in-out infinite alternate; }
+    .hind-leg { transform-origin:-19px 6px; animation:kick 1.65s ease-in-out -.98s infinite alternate-reverse; }
+    @keyframes gallop { from { transform:translateY(-2px) rotate(-2deg); } to { transform:translateY(3px) rotate(2deg); } }
+    @keyframes kick { from { transform:rotate(-12deg); } to { transform:rotate(12deg); } }
+    .plume { animation:smoke 5.2s ease-out infinite; }
+    @keyframes smoke { 0% { transform:translate(0,0); opacity:0; } 30% { opacity:.62; } 100% { transform:translate(19px,-14px); opacity:0; } }
+    .starshine { animation:glint 5s ease-in-out infinite alternate; }
+    @keyframes glint { 0%,24% { opacity:.38; } 100% { opacity:1; } }
+    .fall { animation:fall var(--fall) linear var(--phase) infinite; }
+    .turn { animation:turn var(--spin) linear var(--phase) infinite; }
+    @keyframes fall {
+      0% { transform:translate(0,-12px); } 32% { transform:translate(var(--drift),148px); }
+      66% { transform:translate(var(--return),319px); } 100% { transform:translate(0,498px); }
+    }
+    @keyframes turn { to { transform:rotate(360deg); } }
+    .flurry { animation:weather 26s linear infinite; }
+    @keyframes weather { 0%,42%,100% { opacity:1; } 56% { opacity:.82; } 66%,89% { opacity:0; } }
+    .banks { transform-origin:0 486px; animation:depth 26s cubic-bezier(.38,.08,.56,.98) infinite; }
+    .cell-cap { transform-origin:0 2px; animation:cellFrost 26s ease-in-out infinite; }
+    .landing { opacity:0; animation:settle 26s linear infinite; }
+    @keyframes settle {
+      0%,6% { opacity:0; transform:translate(-5px,-35px) scale(.8); }
+      12% { opacity:1; } 26% { opacity:1; transform:translate(0,-1px) scale(.85); }
+      30%,100% { opacity:0; transform:translate(0,.5px) scale(1.25,.25); }
+    }
+    @keyframes depth {
+      0%,8%,94%,100% { transform:scaleY(0); } 34% { transform:scaleY(.5); }
+      58%,68% { transform:scaleY(1); } 83% { transform:scaleY(.41); }
+    }
+    @keyframes cellFrost { 0%,9%,92%,100% { transform:scaleY(0); } 58%,68% { transform:scaleY(1); } }
+    .meltwater { animation:melt 26s linear infinite; }
+    @keyframes melt { 0%,68%,99%,100% { opacity:0; } 84%,91% { opacity:.79; } }
+    @media (prefers-reduced-motion:reduce) {
+      .flight,.gallop,.front-leg,.hind-leg,.plume,.starshine,.flurry,.fall,.turn,.banks,.cell-cap,.meltwater,.c,.s,.gaze,.cap-tilt { animation:none !important; }
+      .flurry,.landing,.plume,.meltwater,.moving-spine,.tongue { display:none; }
+      .facing { animation:none; } .still-spine { display:inline; }
+      .banks { transform:scaleY(.54); } .cell-cap { transform:scaleY(.5); }
+    }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="486" rx="22"/></clipPath>
+    <linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#132237"/><stop offset=".48" stop-color="#274e60"/><stop offset="1" stop-color="#86aba6"/></linearGradient>
+    <radialGradient id="moonlight"><stop stop-color="#ffdc99" stop-opacity=".42"/><stop offset=".46" stop-color="#b2c2a3" stop-opacity=".16"/><stop offset="1" stop-color="#a8d1c0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lunar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5ce"/><stop offset=".54" stop-color="#ffdeb0"/><stop offset="1" stop-color="#dbae76"/></linearGradient>
+    <linearGradient id="aurora" x2=".13" y2="1"><stop stop-color="#73e8ce" stop-opacity="0"/><stop offset=".54" stop-color="#87dbc4" stop-opacity=".04"/><stop offset=".90" stop-color="#79e3bc" stop-opacity=".32"/><stop offset="1" stop-color="#b1d6bb" stop-opacity="0"/></linearGradient>
+    <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="#bbd4c7"/><stop offset="1" stop-color="#597c86"/></linearGradient>
+    <linearGradient id="lake" x2=".15" y2="1"><stop stop-color="#1b3642"/><stop offset="1" stop-color="#112a35"/></linearGradient>
+    <linearGradient id="drift" x2=".02" y2="1"><stop stop-color="#fff8e4"/><stop offset=".18" stop-color="#deeee2"/><stop offset=".66" stop-color="#a6c8c8"/><stop offset="1" stop-color="#79a2ae"/></linearGradient>
+    <linearGradient id="velvet" x2=".8" y2="1"><stop stop-color="#ff9472"/><stop offset=".34" stop-color="#d65343"/><stop offset="1" stop-color="#762637"/></linearGradient>
+    <linearGradient id="brass" x2=".25" y2="1"><stop stop-color="#fff0b0"/><stop offset=".55" stop-color="#e6af60"/><stop offset="1" stop-color="#9f6946"/></linearGradient>
+    <linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#fff9df"/><stop offset=".65" stop-color="#e9e9d8"/><stop offset="1" stop-color="#b8cdca"/></linearGradient>
+    <linearGradient id="doe" x2=".65" y2="1"><stop stop-color="#e6b287"/><stop offset=".44" stop-color="#bd805b"/><stop offset="1" stop-color="#744a40"/></linearGradient>
+    <linearGradient id="mint" x2=".3" y2="1"><stop stop-color="#e6ffd5"/><stop offset=".4" stop-color="#a1e5ab"/><stop offset="1" stop-color="#5ca58a"/></linearGradient>
+    <radialGradient id="lamp"><stop stop-color="#ffeac1"/><stop offset=".19" stop-color="#ffc16b"/><stop offset="1" stop-color="#f9aa4d" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="19" height="23"><path d="M2 3h.7m9 12h.8m4 -9h.6" stroke="#d3ddc8" stroke-width=".7"/><path d="M7 8h1.1m-4 12h.8" stroke="#071c24" stroke-width=".7"/></pattern>
+    <g id="spark" fill="#fae8b3"><path d="M0 -5.8Q.7 -1.1 4.7 0Q.8 .7 0 6Q-.7 1.1 -4.7 0Q-.8 -.8 0 -5.8Z"/></g>
+    <path id="iceArm" d="M0 0V-7.5 M-2.4 -5.3L0 -3.4L2.4 -5.3"/>
+    <g id="crystal" fill="none" stroke="#fff9e8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#iceArm"/><use href="#iceArm" transform="rotate(60)"/><use href="#iceArm" transform="rotate(120)"/>
+      <use href="#iceArm" transform="rotate(180)"/><use href="#iceArm" transform="rotate(240)"/><use href="#iceArm" transform="rotate(300)"/>
+      <circle r="1" fill="#e0f9f4" stroke="none"/>
+    </g>
+    <!-- The same tree outline is printed at three distances, like layers of an illustrated card. -->
+    <g id="pine">
+      <path d="M0 0l-2 -8l-17 1l8 -8l-13 3l14 -13l-9 2l12 -14l-7 2l9 -12l-4 2l7 -16l4 14l-2 1l9 9l-5 -1l10 13l-6 -2l12 11l-9 -1l10 9l-14 -1l1 7Z" fill="currentColor"/>
+      <path d="M-1 -54l-3 11l6 -4l-2 5l-8 9l9 -5 M-8 -25l-5 5l9 -3 M0 -14l9 4" fill="none" stroke="#c1d9cb" stroke-width="1.1" opacity=".58"/>
+    </g>
+    <g id="lodge">
+      <path d="M-31 -23l32 -22l40 23v30h-72Z" fill="#4a4541"/>
+      <path d="M1 -40l33 20v28H1Z" fill="#6c5347"/>
+      <g fill="none" stroke="#a57f63" stroke-width="1.2" opacity=".69"><path d="M3 -21l26 13m-26 -5l27 13M-24 -10h18m-18 6h18m-18 7h17"/></g>
+      <path d="M-34 -21l34 -27l45 25l-3 5L0 -38l-31 23Z" fill="#e0ece0"/>
+      <path d="M0 -48l45 25l-14 -3l-24 -14l-10 2l-15 13l-15 8l-1 -4Z" fill="#fff3d4"/>
+      <path d="M17 -46v-11h7v15" fill="#73584a"/><path d="M14 -56h12v3H14Z" fill="#dae4ce"/>
+      <g fill="#ffc16d" stroke="#604939" stroke-width="1.7"><rect x="-24" y="-10" width="13" height="13" rx="1"/><rect x="11" y="-8" width="12" height="14" rx="1"/></g>
+      <path d="M-17.5 -10V3m-6.5 -6h13m16 -4v13m-6 -7h12" fill="none" stroke="#765843" stroke-width="1.2"/>
+      <circle cx="-17" cy="-4" r="13" fill="url(#lamp)" opacity=".30"/><circle cx="17" cy="0" r="13" fill="url(#lamp)" opacity=".32"/>
+    </g>
+    <g id="reindeer">
+      <!-- Far limbs, coat, near limbs and the harness are separate silhouettes. -->
+      <g fill="none" stroke="#805849" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-13 5Q-19 18 -34 23l-11 -3l-7 4" stroke-width="3.7"/>
+        <path d="M17 3Q20 11 33 11l10 -8l5 2" stroke-width="3.5"/>
+      </g>
+      <path class="hind-leg" d="M-16 3Q-26 8 -25 18l-11 13l-8 3l-3 4l10 -2l16 -12l4 -6l12 -7Z" fill="url(#doe)"/>
+      <path class="front-leg" d="M12 2q6 5 10 16l12 3l12 7l4 -1l-1 -3l-12 -7l-10 -3l-3 -15Z" fill="url(#doe)"/>
+      <path d="M-27 -7q8 -14 27 -11q15 3 23 -6l8 -14l12 -2l8 6q6 1 11 6q4 4 -1 7l-13 -2l-9 5l-4 13q-4 11 -16 13q-13 1 -21 -3q-10 -4 -17 0q-11 2 -12 -6q-8 0 -12 -7q8 -2 16 1Z" fill="url(#doe)" stroke="#754d41" stroke-width="1.1"/>
+      <path d="M30 -17q2 -10 10 -16q2 5 9 8l-10 4l-4 12l-5 6q1 -10 0 -14Z" fill="#f3d9aa"/>
+      <path d="M-29 -6l-12 -1q6 6 13 5 M-13 0q10 6 23 3q-10 6 -23 2Z" fill="#eed0a3"/>
+      <path d="M29 -35q-8 -8 -2 -12q8 3 11 11 M45 -36q4 -7 10 -6q-3 8 -9 9Z" fill="#e0a37a" stroke="#95634e" stroke-width="1"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 -36q-5 -12 -17 -16l-7 -14m11 16l-1 -13m-3 12l-13 -4l-7 -8m11 9l-1 -8" stroke="#c99a68" stroke-width="2.8"/>
+        <path d="M38 -36q-1 -12 -10 -21l-1 -13m4 17l6 -8l-1 -7m-10 16l-10 -9l-2 -10" stroke="#f4d49b" stroke-width="2.25"/>
+      </g>
+      <path d="M48 -27q3 1 5 -1" fill="none" stroke="#f5d6b0" stroke-width="1.4"/>
+      <circle cx="43" cy="-30" r="1.55" fill="#352f30"/><circle cx="43.45" cy="-30.4" r=".45" fill="#fff4dd"/>
+      <ellipse cx="60" cy="-24" rx="3.3" ry="2.4" fill="#743b39"/>
+      <path d="M22 -23l11 9l-2 4l-13 -10Z" fill="#9c3940"/><path d="M21 -22l11 9 M-2 -16l2 19" fill="none" stroke="#eac88a" stroke-width="1.5"/>
+      <circle cx="26" cy="-13" r="2.2" fill="#ffdb8d"/>
+    </g>
+    <g id="sleigh">
+      <g fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round">
+        <path d="M12 73q21 13 52 13l60 -3q18 -2 20 -13q1 -5 -5 -4"/>
+        <path d="M37 67q-5 9 5 16m47 -16q-7 11 4 17m19 -18q-5 8 2 14"/>
+      </g>
+      <path d="M24 49q-8 -16 3 -22q6 -3 10 -11l-2 -4l9 -3l7 3l-4 6q2 5 11 10q8 9 2 27Z" fill="#80765a" stroke="#535c50" stroke-width="1.25"/>
+      <path d="M25 42q-3 -12 12 -22m3 4q-3 8 -1 13m5 -20l7 -3" fill="none" stroke="#c6ad7d" stroke-width="2.1" stroke-linecap="round"/>
+      <g transform="translate(4 7) rotate(-9 30 40)">
+        <rect x="5" y="34" width="21" height="19" rx="1.5" fill="#407e78"/><path d="M13 33h4v21h-4Zm-9 6h23v3H4Z" fill="#e9c477"/>
+        <path d="M14 34q-12 -7 -8 -10q6 -1 10 8q2 -13 8 -9q4 5 -10 11Z" fill="none" stroke="#f3d394" stroke-width="2"/>
+      </g>
+      <!-- Santa is drawn in profile with a lifted mitten, moustache and layered beard. -->
+      <path d="M54 55q-3 -19 6 -32q7 -10 19 -8q15 1 20 20l5 16l-9 9Z" fill="url(#velvet)" stroke="#793739" stroke-width="1.2"/>
+      <path d="M56 42q17 8 42 -1l2 5q-20 10 -44 1Z" fill="#443e3e"/><rect x="78" y="43" width="8" height="5" rx="1" fill="none" stroke="#f8d68b" stroke-width="1.5"/>
+      <path d="M81 30q4 -6 11 -1l13 7l14 -10l4 5l-16 14q-4 2 -10 -1l-13 -7Z" fill="url(#velvet)"/>
+      <path d="M111 30l7 -6l6 8l-7 6Z" fill="url(#fur)"/>
+      <path d="M119 24q1 -6 4 -7q2 0 1 5q6 -5 9 -2q3 5 -7 11Z" fill="#98513e"/>
+      <path d="M65 6q-2 -14 12 -17q15 -1 18 11l-1 6q8 1 6 6q-1 3 -8 3l-3 7l-15 1Z" fill="#e9ad82"/>
+      <path d="M88 -1q4 -2 6 0" fill="none" stroke="#ffedc8" stroke-width="2.3" stroke-linecap="round"/><circle cx="91" cy="2" r="1.55" fill="#3c3536"/>
+      <path d="M64 2q-4 4 -1 8q-8 7 -3 13q1 7 8 8q6 9 17 10l-2 -7q9 3 14 -6l-4 -1q7 -4 5 -12q-5 2 -10 -4q-4 5 -9 2q-1 -8 -5 -10Z" fill="url(#fur)" stroke="#bfccc1" stroke-width="1"/>
+      <path d="M78 11q6 -5 12 0q4 -1 8 1q-3 4 -9 3q-6 2 -11 -4Z" fill="#fff9e0"/><path d="M68 20q-1 5 4 8m5 -3q2 5 5 6" fill="none" stroke="#b7c7bc" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M62 -4q-4 -17 -10 -16l-3 3q1 -14 12 -15q13 -1 22 17l7 8Z" fill="url(#velvet)"/>
+      <path d="M55 -24q10 -4 17 8" stroke="#f39875" stroke-width="1.8" fill="none"/>
+      <path d="M60 -6q12 -10 29 -6l5 6Q74 -9 63 2Z" fill="url(#fur)"/><circle cx="49" cy="-15" r="5.6" fill="url(#fur)"/>
+      <path d="M2 42q3 -11 9 -3q6 12 18 14l64 1q14 1 23 -10q9 -12 18 -8q5 3 2 8q-1 -6 -6 -4q-6 4 -7 12q-1 17 -16 21q-37 8 -73 -3Q9 63 2 42Z" fill="url(#velvet)" stroke="#783a3f" stroke-width="1.6"/>
+      <path d="M4 39q6 12 22 17q31 8 65 3q20 -1 28 -12q9 -14 15 -7" fill="none" stroke="url(#brass)" stroke-width="3.1" stroke-linecap="round"/>
+      <path d="M18 57q19 15 55 15m10 -1q21 1 31 -8" fill="none" stroke="#e8b16b" stroke-width="1.5"/>
+      <path d="M49 61q8 7 15 2q4 -3 1 -4q-3 -.5 -2 3 M81 63q10 -6 12 -2" fill="none" stroke="#efc787" stroke-width="1.4"/>
+    </g>
+    <g id="serpent">
+      <g transform="translate(8 8)"><g class="facing"><g transform="translate(7 0)">
+        <path class="tongue" d="M0 .2Q5 -.8 8 .1L10.4 -1.6 M8 .1l2.8 1.7" fill="none" stroke="#fa9a91" stroke-width="1.25" stroke-linecap="round"/>
+      </g></g></g>
+      <path d="M-.9 6Q-.9 1 5.2 .2Q10.4 -1.1 15.1 2.4Q18 4.7 17.4 9.5Q17 15.4 9.6 16.4Q2.6 17 -.1 12.6Q-1.6 10 -.9 6Z" fill="url(#mint)" stroke="#183e3c" stroke-width="1.1"/>
+      <path d="M2 11q6.7 5.5 13 0q-1.4 4.4 -6.7 4.1Q4 15 2 11Z" fill="#d2f1b6"/>
+      <g class="gaze" fill="#1e3c3c"><ellipse cx="4.3" cy="8.1" rx="1.5" ry="1.85"/><ellipse cx="12" cy="8" rx="1.5" ry="1.85"/><g fill="#fffae5"><circle cx="4.6" cy="7.5" r=".53"/><circle cx="12.3" cy="7.4" r=".53"/></g></g>
+      <path d="M7.1 12q1.6 1.1 3.2 -.1" fill="none" stroke="#528876" stroke-width="1" stroke-linecap="round"/>
+      <g class="cap-tilt">
+        <path d="M-1 2C-.4 -4 1 -12 5.5 -15Q9 -17.5 12 -13Q14.3 -9.4 19.8 -8.3L19 -5.5Q12.4 -3.7 8.5 -8.5Q11.4 -4.7 15.5 .4Z" fill="url(#velvet)" stroke="#783e42" stroke-width=".95"/>
+        <path d="M1.5 -3q1.3 -8 4.5 -10" fill="none" stroke="#ffc3a0" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M-2.1 .2Q5 -2.7 14.5 -1.5Q17.4 -1.1 16.8 2.3Q16.5 4.1 14.8 3.8Q6.3 2.8 -.6 5Q-3.1 5.1 -3.2 2.5Q-3.3 .8 -2.1 .2Z" fill="url(#fur)" stroke="#819b91" stroke-width=".55"/>
+        <circle cx="20.2" cy="-6.9" r="3.15" fill="url(#fur)" stroke="#8ba398" stroke-width=".55"/>
+      </g>
+    </g>
+    <path id="frostLip" d="M.6 1.4Q1.5 .2 3.6 .8T7.3 .45Q10.2 -.8 11.4 1.4L10.6 2.5Q8.4 1.7 6.5 2.45T2.1 2.6Q.8 2.9 .6 1.4Z" fill="#d3e8e4"/>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="486" fill="url(#sky)"/>
+    <path d="M246 0h954v44C1078 -1 967 24 891 52C768 98 675 70 612 62C468 44 408 63 278 108Q409 38 526 40Q399 23 246 0Z" fill="url(#aurora)"/>
+    <path d="M562 0h634v52C1049 7 937 36 854 65Q747 94 632 66Q769 76 852 45Q919 16 1004 9Q766 -1 606 44Z" fill="url(#aurora)" opacity=".67"/>
+    <ellipse cx="215" cy="82" rx="168" ry="146" fill="url(#moonlight)"/>
+    <g transform="translate(215 81)">
+      <circle r="40" fill="none" stroke="#edd9a6" stroke-opacity=".22" stroke-width=".8"/><circle r="34" fill="url(#lunar)"/>
+      <path d="M-27 -7q8 3 12 -2q5 -7 12 -6m-20 14q3 1 8 -1m18 18q6 -3 13 -2m-30 3q3 5 10 7" fill="none" stroke="#d8ab80" opacity=".62" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#d9b78c" opacity=".64"><ellipse cx="-11" cy="-12" rx="4" ry="2.2"/><ellipse cx="9" cy="12" rx="4.6" ry="2.5"/><circle cx="15" cy="7" r="1.5"/><circle cx="-19" cy="7" r="2.4"/></g>
+    </g>
+    <g fill="#eee7ce" opacity=".8"><circle cx="43" cy="29" r="1.1"/><circle cx="118" cy="93" r="1.3"/><circle cx="317" cy="51" r="1.2"/><circle cx="371" cy="92" r="1"/><circle cx="469" cy="34" r="1.4"/><circle cx="583" cy="53" r="1"/><circle cx="763" cy="28" r="1.3"/><circle cx="849" cy="85" r="1.2"/><circle cx="1035" cy="68" r="1.4"/><circle cx="1096" cy="29" r="1"/></g>
+    <g class="starshine"><use href="#spark" transform="translate(88 56) scale(.8)"/><use href="#spark" transform="translate(357 30) scale(.7)"/><use href="#spark" transform="translate(549 89) scale(.6)"/><use href="#spark" transform="translate(933 37)"/><use href="#spark" transform="translate(1145 82) scale(.72)"/></g>
+    <!-- An etched alpine skyline with snow on the windward faces. -->
+    <path d="M0 142l66 -34l23 13l46 -28l54 40l53 -39l65 49l42 -24l52 24l72 -45l21 8l33 -24l73 45l42 -24l46 27l75 -48l22 10l27 -19l67 47l31 -13l40 27l62 -57l25 16l28 -19l62 43l29 -13l64 42l25 -12v90H0Z" fill="#72939a"/>
+    <path d="M0 159l65 -47l24 9l-16 1l-15 9l9 -13Zm162 -27l78 -36l34 25l-32 -11l-11 7l6 -9l-33 11ZM427 135l47 -34l21 6l32 -23l27 17l-26 -7l-17 14l4 -9l-27 13l-14 -1Zm267 -2l68 -49l20 9l28 -18l36 26l-34 -13l-18 11l6 -9l-34 15l-6 -7Zm225 2l62 -56l25 16l27 -17l34 23l-32 -12l-16 8l-14 3l-22 -8l-6 7l2 -7l-16 13Z" fill="#c6d6c9" opacity=".89"/>
+    <path d="M0 151q74 -24 125 2l81 17l83 -31l61 16l76 -24l79 31l56 -20l64 14l89 -32l75 22l54 -10l60 21l80 -26l86 12l72 -31l59 6v108H0Z" fill="#537e84"/>
+    <path d="M0 169q97 -9 165 12q63 24 136 9q81 -24 131 -20q85 10 164 5q66 -6 138 -27q78 -15 148 15q68 27 131 15q107 -27 187 -29v72H0Z" fill="url(#horizon)"/>
+    <g color="#5a8184"><use href="#pine" transform="translate(63 181) scale(.68)"/><use href="#pine" transform="translate(78 179) scale(.42)"/><use href="#pine" transform="translate(338 186) scale(.43)"/><use href="#pine" transform="translate(350 184) scale(.54)"/><use href="#pine" transform="translate(745 169) scale(.36)"/><use href="#pine" transform="translate(759 168) scale(.42)"/><use href="#pine" transform="translate(1004 177) scale(.55)"/><use href="#pine" transform="translate(1020 176) scale(.41)"/></g>
+    <g transform="translate(274 174) scale(.74)">
+      <path class="plume" d="M21 -58q-4 -6 3 -9q8 -4 1 -7q-6 -4 2 -8" fill="none" stroke="#d4dace" stroke-width="2.7" stroke-linecap="round"/>
+      <use href="#lodge"/>
+    </g>
+    <use href="#lodge" transform="translate(320 184) scale(.43)"/>
+    <g color="#385b65"><use href="#pine" transform="translate(143 191) scale(.78)"/><use href="#pine" transform="translate(169 187) scale(.56)"/><use href="#pine" transform="translate(201 187) scale(.82)"/><use href="#pine" transform="translate(386 190) scale(.65)"/><use href="#pine" transform="translate(402 191) scale(.44)"/><use href="#pine" transform="translate(927 192) scale(.82)"/><use href="#pine" transform="translate(946 189) scale(.66)"/><use href="#pine" transform="translate(1122 180) scale(.69)"/></g>
+    <path d="M0 151q63 1 109 21q60 28 130 23q96 -18 180 -4q71 15 132 12q82 -17 150 -14q77 7 152 6q102 0 164 -18q104 -33 183 -21v60H0Z" fill="#315360"/>
+    <g color="#263f4c"><use href="#pine" transform="translate(9 172) scale(1.27)"/><use href="#pine" transform="translate(43 169) scale(.95)"/><use href="#pine" transform="translate(76 182) scale(.62)"/><use href="#pine" transform="translate(1091 177) scale(.81)"/><use href="#pine" transform="translate(1165 170) scale(1.24)"/><use href="#pine" transform="translate(1191 166) scale(1.05)"/></g>
+    <path d="M0 174q53 -7 111 10q68 22 131 14q74 -9 144 -8q99 14 176 16q66 -1 134 -12q71 -7 142 6q62 7 127 -7q132 -32 235 -23v48H0Z" fill="url(#drift)"/>
+    <path d="M0 181q77 -5 139 14m158 3q42 -4 80 -2m566 9q67 -18 111 -18m55 -9q33 -4 67 -2" fill="none" stroke="#6b949f" opacity=".77" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M0 198q98 -8 171 5t166 1q60 -6 127 1q100 12 171 7q90 -8 182 -2q82 9 176 -5q122 -21 207 -15V486H0Z" fill="url(#lake)"/>
+    <rect width="1200" height="486" fill="url(#grain)" opacity=".18"/>
+    <g class="flight">
+      <path d="M127 26Q182 61 247 22T373 17 M126 28Q185 67 248 27Q311 46 375 19" fill="none" stroke="#4d4741" stroke-width="2.9"/>
+      <path d="M127 25Q182 60 247 21T373 16 M126 27Q185 66 248 26Q311 45 375 18" fill="none" stroke="#f5d59a" stroke-width="1.05"/>
+      <use href="#sleigh"/>
+      <g transform="translate(228 36) rotate(-5)"><g class="gallop"><use href="#reindeer"/></g></g>
+      <g transform="translate(354 28) rotate(3)"><g class="gallop lead"><use href="#reindeer"/><circle cx="60" cy="-24" r="7" fill="url(#lamp)" opacity=".65"/><circle cx="60" cy="-24" r="2.65" fill="#eb8462"/></g></g>
+    </g>
+
+    <g class="labels">$labels</g>
+    <g transform="$calendar_transform">
+      <g id="days">$days</g>
+      <g id="frost-on-cells">$caps</g>
+      <g id="snake">
+        <g fill="none" stroke="#76ba9b" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">$spine</g>
+        $body
+      </g>
+    </g>
+    <g class="flurry" pointer-events="none">
+      <g opacity=".66">$powder</g>
+      <g opacity=".94">$crystals</g>
+    </g>
+    <g class="meltwater" fill="none" stroke="#9fc6c9" stroke-linecap="round">
+      <path d="M50 477q58 -4 126 0t105 -1m193 3q53 -4 94 -1m303 -2q52 4 113 -1t87 0" stroke-width="2"/>
+      <path d="M132 475l33 1m339 1l28 -.7m412 -2l28 -.6" stroke="#e8f4e3" stroke-width="1"/>
+    </g>
+    <g class="banks">
+      <path d="M-3 460q44 -12 112 -6t121 8q62 -1 139 -10q75 -11 152 -1q81 11 151 3q90 -10 154 -5q65 4 131 11q62 8 123 -7q55 -13 126 -7v42H-3Z" fill="#83aab4"/>
+      <path d="M-3 467q65 -16 124 -8t116 9q60 -1 130 -11q77 -11 154 -1q76 12 151 3q80 -9 150 -5q53 3 130 13q63 6 128 -8q60 -13 125 -7v36H-3Z" fill="url(#drift)"/>
+      <path d="M17 464q27 -7 53 -5m303 -2q27 -4 50 -4m368 0l34 1m266 1q29 -6 57 -5" fill="none" stroke="#fff8df" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g fill="#c2d4d1" font-size="15">
+      <text x="74" y="439">过去一年 · $active_days 个活跃日</text>
+      <g transform="translate(979 426)">
+        <text x="0" y="12">少</text>
+        <rect x="25" width="13" height="13" rx="3" fill="#233d48" stroke="#49636c"/>
+        <rect x="44" width="13" height="13" rx="3" fill="#317668"/><rect x="63" width="13" height="13" rx="3" fill="#4b9d77"/>
+        <rect x="82" width="13" height="13" rx="3" fill="#82c98c"/><rect x="101" width="13" height="13" rx="3" fill="#c4ec95"/>
+        <text x="124" y="12">多</text>
+      </g>
+    </g>
+  </g>
+  <rect x=".75" y=".75" width="1198.5" height="484.5" rx="21.4" fill="none" stroke="#96afa7" stroke-opacity=".43" stroke-width="1.5"/>
+</svg>
